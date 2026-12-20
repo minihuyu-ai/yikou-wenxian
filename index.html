@@ -481,7 +481,7 @@ function heavenPanel(){
 const chances=[['望气术',7,777777777,'机缘出现频率翻倍，金光停留时间翻倍'],['寻龙诀',27,77777777777,'机缘频率与金光停留时间再次翻倍'],['长明心法',77,77777777777777,'金色和赤色机缘的限时效果延长一倍']];
 const frequency=()=>2**(Number(s.charms[0])+Number(s.charms[1]));
 const lifeFactor=()=>s.charms[2]?2:1;
-const boons={river:'仙府 ×7',spark:'敲击 ×777',bloom:'仙府 ×3',shadow:'仙府减半',fire:'仙府 ×666',seal:'停产化叩',rain:'流星雨'};
+const boons={river:'灵石 ×7',spark:'敲击 ×777',bloom:'仙府 ×3',shadow:'仙府减半',fire:'仙府 ×666',seal:'停产化叩',rain:'流星雨'};
 function multiplier(){let m=1;for(const key in s.boosts){if(/^[+-]/.test(key))m*=(1+s.rooms[+key.slice(1)]/10)**(key[0]==='+'?1:-1)}return m}
 function labelFor(k){if(boons[k])return boons[k];const i=+k.slice(1);return rooms[i][0]+(k[0]==='+'?' ×':' ÷')+number(1+s.rooms[i]/10)}
 function remember(t){s.journal.unshift(t);s.journal.length=Math.min(s.journal.length,50)}
