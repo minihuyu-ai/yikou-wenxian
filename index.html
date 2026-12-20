@@ -1341,9 +1341,30 @@ $('luck').onpointerdown=e=>{if(!e.button){e.preventDefault();catchLuck()}};$('lu
 
 // Short dispatches from the valley. A milestone gets the next available slot.
 const sayings=[
- ['山下的樵夫听见了第一声木鱼。','隔壁山头来问，今日还敲不敲？','竹林里的麻雀，学会了跟着打拍子。','“我数过了，今天这声比昨天响。”——扫山童子','一片竹叶落在窗前，半晌也没落地。'],
- ['桃花开了三里，坊市里都在打听你的仙府。','渡口改了时辰，头一声木鱼响就开船。','“他闭关那天，满山的桃花都开了。”——摆渡人','山门外多了一行小字，求道请排队。','昨日一朵云路过别院，今天带了一群来。'],
- ['九霄传闻，有人在云上敲出了金丹。','天上的仙鹤近来绕道，只为多听一声。','“这片云，怎么也开始结灵石了？”——守殿仙童','仙宫的钟歇了三日，竟无人察觉。','星官翻遍天书，没找着这颗会响的星。']
+ [
+  '山下的樵夫听见了第一声木鱼。','隔壁山头来问，今日还敲不敲？','竹林里的麻雀，学会了跟着打拍子。',
+  '“我数过了，今天这声比昨天响。”——扫山童子','一片竹叶落在窗前，半晌也没落地。',
+  '村口茶摊添了张长凳，说是给听木鱼的人留的。','昨夜山雾散得早，像有人替你开了路。',
+  '卖柴人说，近来连扁担都走得比从前稳。','溪里的鱼听见木鱼声，排着队逆流而上。',
+  '山雀衔来一粒松子，放在门槛上便不肯走。','有人问山神，敲木头为何能敲出灵石？',
+  '山脚新开了家小店，招牌写着“听声歇脚”。'
+ ],
+ [
+  '桃花开了三里，坊市里都在打听你的仙府。','渡口改了时辰，头一声木鱼响就开船。',
+  '“他闭关那天，满山的桃花都开了。”——摆渡人','山门外多了一行小字，求道请排队。',
+  '昨日一朵云路过别院，今天带了一群来。','坊市掌柜把算盘拨得很慢，说怕惊扰了灵气。',
+  '来访的修士不问茶，只问木鱼还会不会响。','灵田里的稻穗一齐低头，像在听一段旧曲。',
+  '山门前多了几双新草鞋，鞋底还沾着远方的泥。','夜里灯火亮到三更，原来是邻峰在抄你的敲法。',
+  '渡船今日不收灵石，只收一句山中见闻。','有客人绕了半座山，只为确认传闻里的那声木鱼。'
+ ],
+ [
+  '九霄传闻，有人在云上敲出了金丹。','天上的仙鹤近来绕道，只为多听一声。',
+  '“这片云，怎么也开始结灵石了？”——守殿仙童','仙宫的钟歇了三日，竟无人察觉。',
+  '星官翻遍天书，没找着这颗会响的星。','云海深处有人摆下茶席，等一声木鱼作开场。',
+  '天门的守将换了班，只因旧班还想再听一会儿。','一缕灵光越过九重天，惊醒了打盹的星君。',
+  '仙宴上无人举杯，众仙都在数远处的回响。','有座仙山悄悄改了名，叫作“再听一声”。',
+  '渡劫的雷云停在山外，像也在等你敲完这一记。','天河今夜流得慢些，怕盖过山中的木鱼声。'
+ ]
 ];
 function reputation(){
  const milestones=[
@@ -1360,29 +1381,32 @@ function reputation(){
  ];
  return milestones.find(([limit])=>s.total<limit)[1];
 }
-let rumourWait=2.8,rumourX=0,rumourWidth=0,rumourSeq=0,pending='',recent=[];
+let rumourWait=2.2,rumourX=0,rumourWidth=0,rumourSeq=0,pending='',recent=[];
 function rumours(dt){
  if(page===3)return;
  const el=$('whisper'),box=$('rumours');
  if(!rumourWidth){
   rumourWait-=dt;if(rumourWait>0)return;
   const pool=sayings[Math.min(2,scenery())].slice();
-  if(s.rooms[0])pool.push('“你歇着吧，这一更我来值。”——引灵符','符铺掌柜把你画进了招财图。');
-  if(s.rooms[0]>=10)pool.push('引灵符绕得太勤，檐下的风铃也跟着转了。');
-  if(s.rooms[1])pool.push('采灵童子带回了一袋会发光的松子。');
-  if(s.rooms[2])pool.push('灵田里长出了几株会跟着木鱼声摇摆的稻穗。');
-  if(s.wins)pool.push('“方才那一缕金光，连我的茶都照亮了。”——山中散修');
-  if(s.study>=5)pool.push('“刚才那一声，是你敲的，还是它自己响的？”——守山人');
-  if(wrath()>1)pool.push('你停下手来，山谷里的回声却快了一拍。','“再敲一下。”——木鱼');
-  if(s.cycles)pool.push('山前已过百年，老树还认得你的脚步。');
+  if(s.rooms[0])pool.push('“你歇着吧，这一更我来值。”——引灵符','符铺掌柜把你画进了招财图。','引灵符巡过三遍，回来报告山里一切安好。');
+  if(s.rooms[0]>=10)pool.push('引灵符绕得太勤，檐下的风铃也跟着转了。','符纸在夜空排成一列，像替你守着山门。');
+  if(s.rooms[1])pool.push('采灵童子带回了一袋会发光的松子。','童子说山路走熟了，连石阶都认得他。');
+  if(s.rooms[2])pool.push('灵田里长出了几株会跟着木鱼声摇摆的稻穗。','灵田的露水落在叶尖，迟迟不肯散去。');
+  if(s.wins)pool.push('“方才那一缕金光，连我的茶都照亮了。”——山中散修','散修们开始交换机缘传闻，唯独没人说得准下一道在哪。');
+  if(s.study>=5)pool.push('“刚才那一声，是你敲的，还是它自己响的？”——守山人','悟道阁的灯彻夜未灭，窗纸上多了几行新字。');
+  if(wrath()>1)pool.push('你停下手来，山谷里的回声却快了一拍。','“再敲一下。”——木鱼','山风绕着屋檐打转，像在催下一声。');
+  if(s.boosts.river)pool.push('灵潮尚未退去，石匣里的回响也比平日清亮。');
+  if(s.boosts.spark)pool.push('木鱼余音层层叠起，连远处的山都跟着震了一下。');
+  if(s.cycles)pool.push('山前已过百年，老树还认得你的脚步。','新来的樵夫说，老人讲过你很久以前的故事。');
   const eligible=pool.filter(x=>!recent.includes(x));
   const fame=reputation();
   const line=pending||(rumourSeq%3===0&&!recent.includes(fame)?fame:eligible[Math.floor(rand()*eligible.length)]);pending='';
   recent=[...recent.slice(-3),line];rumourSeq++;el.textContent=line;
   rumourWidth=el.offsetWidth;rumourX=box.clientWidth;
  }
- rumourX-=dt*clamp(box.clientWidth*.165,51,78);el.style.transform='translateX('+rumourX+'px)';
- if( rumourX < -rumourWidth){el.textContent='';rumourWidth=0;rumourWait=6+rand()*6}
+ const travelSpeed=clamp((box.clientWidth+rumourWidth)/9.5,68,110);
+ rumourX-=dt*travelSpeed;el.style.transform='translateX('+rumourX+'px)';
+ if( rumourX < -rumourWidth){el.textContent='';rumourWidth=0;rumourWait=.7+rand()}
 }
 let last=0;function frame(ms){let delta=last?Math.min((ms-last)/1000,2):0;last=ms;if(!document.hidden){let dt=Math.min(.06,delta);now+=dt;elapsed+=delta;saveAge+=delta;advance(delta);if(elapsed>.1){refreshShop();paint();elapsed=0}if(saveAge>2){save();saveAge=0}motion(dt);rumours(dt);tickRibbons();ambient(now,delta);fortune(delta);rain(delta);particles(dt)}requestAnimationFrame(frame)}
 addEventListener('resize',resize);function depart(){s.leftAt=Date.now();save()}document.addEventListener('visibilitychange',()=>{last=0;if(document.hidden)depart();else{returnHome();paint()}});addEventListener('pagehide',()=>{if(!document.hidden)depart()});addEventListener('pageshow',e=>{if(e.persisted){returnHome();paint()}});document.body.dataset.r=major();updateEconomy();returnHome();resize();show(0);feedbackReady=true;requestAnimationFrame(frame);
